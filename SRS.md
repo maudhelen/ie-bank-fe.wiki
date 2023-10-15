@@ -175,68 +175,68 @@ The database modelling for this project is relatively straightforward. There is 
 The testing plan aligns with the requirements mentioned for the development of the application. The goal of the tests is to ensure quality and reliability across the new features. Two main approaches are utilized for testing: Unit tests and Functional tests.
 
 ## Unit tests:
-1. test_create_account:
+**1. test_create_account:**
 
 -Description: This test checks the initialization of an Account model.
 - Steps:
-- GIVEN a Account model
-- WHEN a new Account is created
-- THEN check that the name, account_number, balance, currency, country, status, and created_at fields are defined correctly.
+1. GIVEN a Account model
+2. WHEN a new Account is created
+3. THEN check that the name, account_number, balance, currency, country, status, and created_at fields are defined correctly.
 
-2. test_account_initial_balance:
+**2. test_account_initial_balance:**
 
 - Description: This test checks that the initial balance of a new Account is set to 0.0.
 - Steps:
-- GIVEN a new Account
-- WHEN a new Account is created
-- THEN check that the initial balance is 0.0.
+1. GIVEN a new Account
+2. WHEN a new Account is created
+3. THEN check that the initial balance is 0.0.
 
-3. test_account_default_status:
+**3. test_account_default_status:**
 
 - Description: This test checks that the default status of a new Account is 'Active'.
 - Steps:
-- GIVEN a new Account
-- WHEN a new Account is created
-- THEN check that the default status is 'Active'.
+1. GIVEN a new Account
+2. WHEN a new Account is created
+3. THEN check that the default status is 'Active'.
 
 ## Functional tests
 
-1.test_get_accounts:
+**1.test_get_accounts:**
 
 - Description: This test checks the response when the '/accounts' page is requested via a GET request in a Flask application.
 - Steps:
-- GIVEN a Flask application
-- WHEN the '/accounts' page is requested (GET)
-- THEN check that the response status code is 200.
+1. GIVEN a Flask application
+2. WHEN the '/accounts' page is requested (GET)
+3. THEN check that the response status code is 200.
 
-2. test_dummy_wrong_path:
+**2. test_dummy_wrong_path:**
 
 - Description: This test checks the response when an undefined path ('/wrong_path') is requested via a GET request in a Flask application.
 - Steps:
-- GIVEN a Flask application
-- WHEN the '/wrong_path' page is requested (GET)
-- THEN check that the response status code is 404.
+1. GIVEN a Flask application
+2. WHEN the '/wrong_path' page is requested (GET)
+3. THEN check that the response status code is 404.
 
-3. test_create_account:
+**3. test_create_account:**
 
 - Description: This test checks the response when the '/accounts' page is posted to (POST) in a Flask application.
 - Steps:
-- GIVEN a Flask application
-- WHEN the '/accounts' page is posted to (POST)
-- THEN check that the response status code is 200.
+1. GIVEN a Flask application
+2. WHEN the '/accounts' page is posted to (POST)
+3. THEN check that the response status code is 200.
 
-4. test_get_account_details:
+**4. test_get_account_details**:**
 
 - Description: This test checks the response when the details of an account with ID 1 are requested via a GET request in a Flask application.
 - Steps:
-- GIVEN a Flask application
-- WHEN the '/accounts/1' page is requested (GET) to view details of an account with ID 1
-- THEN check that the response status code is 200.
+1. GIVEN a Flask application
+2. WHEN the '/accounts/1' page is requested (GET) to view details of an account with ID 1
+3. THEN check that the response status code is 200.
 
-5. test_update_account:
+**5. test_update_account:**
 
 - Description: This test checks the response when the details of an account with ID 1 are updated via a PUT request in a Flask application.
 - Steps:
-- GIVEN a Flask application
-- WHEN the '/accounts/1' page is posted to (PUT) to update details of an account with ID 1
-- THEN check that the response status code is 200.
+1. GIVEN a Flask application
+2. WHEN the '/accounts/1' page is posted to (PUT) to update details of an account with ID 1
+3. THEN check that the response status code is 200.
