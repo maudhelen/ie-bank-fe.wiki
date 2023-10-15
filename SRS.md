@@ -174,40 +174,69 @@ The database modelling for this project is relatively straightforward. There is 
 ## Test Plan
 The testing plan aligns with the requirements mentioned for the development of the application. The goal of the tests is to ensure quality and reliability across the new features. Two main approaches are utilized for testing: Unit tests and Functional tests.
 
-## Newly Added Tests
+## Unit tests:
+1. test_create_account:
 
-### Functional Tests Added:
-
-**- Delete Account Test:**
-
-- Description: Validates the functionality of the delete feature and the corresponding response code.
+-Description: This test checks the initialization of an Account model.
 - Steps:
-- Given a Flask application.
-- When the '/accounts' page is deleted (DELETE).
-- Then check the response is valid, receiving a 200 response code.
+- GIVEN a Account model
+- WHEN a new Account is created
+- THEN check that the name, account_number, balance, currency, country, status, and created_at fields are defined correctly.
 
-**- Getting an Account by its ID:**
+2. test_account_initial_balance:
 
-- Description: Checks if an account can be retrieved successfully based on its ID.
+- Description: This test checks that the initial balance of a new Account is set to 0.0.
 - Steps:
-- Given a Flask application.
-- When the '/accounts' page is requested (GET).
-- Then check the response is valid, receiving a 200 response code.
+- GIVEN a new Account
+- WHEN a new Account is created
+- THEN check that the initial balance is 0.0.
 
-### Unit Tests Added:
+3. test_account_default_status:
 
-**- Testing the Account repr Attribute:**
-
-- Description: Verifies that the repr attribute of each account is defined correctly.
+- Description: This test checks that the default status of a new Account is 'Active'.
 - Steps:
-- Given a Flask application.
-- When a new Account is created.
-- Then check the repr method is defined correctly.
+- GIVEN a new Account
+- WHEN a new Account is created
+- THEN check that the default status is 'Active'.
 
-**- Testing the Account Deactivate Attribute:**
+## Functional tests
 
-- Description: Ensures the method to deactivate an account works correctly.
+1.test_get_accounts:
+
+- Description: This test checks the response when the '/accounts' page is requested via a GET request in a Flask application.
 - Steps:
-- Given a Flask application.
-- When a new Account is created.
-- Then check the deactivate method is defined correctly.
+- GIVEN a Flask application
+- WHEN the '/accounts' page is requested (GET)
+- THEN check that the response status code is 200.
+
+2. test_dummy_wrong_path:
+
+- Description: This test checks the response when an undefined path ('/wrong_path') is requested via a GET request in a Flask application.
+- Steps:
+- GIVEN a Flask application
+- WHEN the '/wrong_path' page is requested (GET)
+- THEN check that the response status code is 404.
+
+3. test_create_account:
+
+- Description: This test checks the response when the '/accounts' page is posted to (POST) in a Flask application.
+- Steps:
+- GIVEN a Flask application
+- WHEN the '/accounts' page is posted to (POST)
+- THEN check that the response status code is 200.
+
+4. test_get_account_details:
+
+- Description: This test checks the response when the details of an account with ID 1 are requested via a GET request in a Flask application.
+- Steps:
+- GIVEN a Flask application
+- WHEN the '/accounts/1' page is requested (GET) to view details of an account with ID 1
+- THEN check that the response status code is 200.
+
+5. test_update_account:
+
+- Description: This test checks the response when the details of an account with ID 1 are updated via a PUT request in a Flask application.
+- Steps:
+- GIVEN a Flask application
+- WHEN the '/accounts/1' page is posted to (PUT) to update details of an account with ID 1
+- THEN check that the response status code is 200.
