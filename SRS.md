@@ -38,6 +38,9 @@ The project utilizes various technologies depending on the application's compone
 - Azure Cloud Platform: Hosts application resources and provides valuable insights.
 - GitHub: Stores all application code, facilitates version control, and supports automated deployment via GitHub Workflows.
 
+![Database](https://github.com/maudhelen/ie-bank-fe/blob/main/images/ie-bank-app.png)
+
+
 # b. System Architecture Design
 For the backend, the system follows a modular architecture, adhering to RESTful API design principles. It consists of four main components:
 
@@ -45,10 +48,6 @@ For the backend, the system follows a modular architecture, adhering to RESTful 
 2. Database: Utilizes a PostgreSQL database interacted with through Flask-SQLAlchemy via the psycopg2 library for persistent data storage.
 3. Configuration: Utilizes python-dotenv for loading environment variables, settings, and secrets.
 4. Testing: Employs the pytest framework for unit testing, with pytest-cov providing coverage analysis.
-5. A high-level diagram illustrates the interaction of these components.
-
-![Database](https://github.com/maudhelen/ie-bank-fe/blob/main/images/ie-bank-app.png)
-
 
 ## c. Release Strategy & Environments Design
 ### 1. Release Strategy
