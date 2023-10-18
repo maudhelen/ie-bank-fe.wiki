@@ -1,7 +1,7 @@
 # 1. Introduction
 This document serves as the Software Requirement Specification (SRS) for the IE Bank Application system. It introduces essential documentation for a system that lacked these resources previously and outlines newly added features. The existing system lacked the capability to securely store user data persistently, a homepage to welcome users, and scalability based on demand.
 
-# Important Features Added
+## Important Features Added
 - Home Page: A welcoming homepage for users upon launching the application, providing access to various components.
 - Country Field: A new feature allowing segmentation of customers and gathering additional user information.
 - User Acceptance Testing (UAT) Environment: A testing environment mirroring the production setup, enabling the testing of new features before deploying them to a production environment.
@@ -46,6 +46,9 @@ For the backend, the system follows a modular architecture, adhering to RESTful 
 3. Configuration: Utilizes python-dotenv for loading environment variables, settings, and secrets.
 4. Testing: Employs the pytest framework for unit testing, with pytest-cov providing coverage analysis.
 5. A high-level diagram illustrates the interaction of these components.
+
+![Database](https://github.com/maudhelen/ie-bank-fe/blob/main/images/ie-bank-app.png)
+
 
 ## c. Release Strategy & Environments Design
 ### 1. Release Strategy
@@ -169,8 +172,6 @@ The database modelling for this project is relatively straightforward. There is 
 4. Account_balance type float
 5. Account_currency type char
 6. Account_status type string
-
-![Database](https://github.com/maudhelen/ie-bank-fe/blob/main/images/ie-bank-app.png)
 
 # 8. Software Quality Assurance (SQA) Requirements
 ## Test Plan
