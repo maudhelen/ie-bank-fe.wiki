@@ -170,7 +170,7 @@ The database modelling for this project is relatively straightforward. There is 
 5. Account_currency type char
 6. Account_status type string
 
-![Database](images/ie-bank-app.png)
+![Database](https://github.com/maudhelen/ie-bank-fe/blob/main/images/ie-bank-app.png)
 
 # 8. Software Quality Assurance (SQA) Requirements
 ## Test Plan
