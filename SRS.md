@@ -165,12 +165,7 @@ It is noteworthy that the account_number is a 20-character integer composed of r
 # c. Database Modeling
 The database modelling for this project is relatively straightforward. There is one primary table responsible for storing account information, with the following attributes:
 
-1. Account_name type string
-2. Account_country type string
-3. Account_number type int
-4. Account_balance type float
-5. Account_currency type char
-6. Account_status type string
+![Account Class](https://github.com/maudhelen/ie-bank-fe/blob/main/images/Screenshot%202023-10-18%20at%2023.50.36.png)
 
 # 8. Software Quality Assurance (SQA) Requirements
 ## Test Plan
