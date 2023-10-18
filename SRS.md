@@ -1,4 +1,4 @@
-# Introduction
+# 1. Introduction
 This document serves as the Software Requirement Specification (SRS) for the IE Bank Application system. It introduces essential documentation for a system that lacked these resources previously and outlines newly added features. The existing system lacked the capability to securely store user data persistently, a homepage to welcome users, and scalability based on demand.
 
 # Important Features Added
@@ -10,7 +10,7 @@ This document serves as the Software Requirement Specification (SRS) for the IE 
 
 In summary, this project aims to enhance the IE Bank System, making it more reliable, easier to manage, introducing new features, optimizing workflows, and resolving any issues it may have.
 
-# Constraints
+# 2. Constraints
 ## Standard Constraints
 - The system's resources are deployed on Microsoft Azure, requiring adherence to Azure's resource deployment schemas and cloud-native best practices. 
 - GitHub Actions are responsible for deploying resources to Azure, following specific formats.
@@ -27,8 +27,8 @@ The project utilizes various technologies depending on the application's compone
 - Code Repository: GitHub stores all application code, and GitHub Actions automates resource creation and deployment to Azure.
 - Azure serves as the cloud platform for hosting application resources.
 
-# General System Description
-## System
+# 3. General System Description
+## a. System
 - The IE Bank application is not a self-contained system but interacts with different resources from various sources. It interacts with a PostgreSQL database, the Azure Cloud Platform for resource management, and more.
 
 ## Components
@@ -38,7 +38,7 @@ The project utilizes various technologies depending on the application's compone
 - Azure Cloud Platform: Hosts application resources and provides valuable insights.
 - GitHub: Stores all application code, facilitates version control, and supports automated deployment via GitHub Workflows.
 
-# System Architecture Design
+# b. System Architecture Design
 For the backend, the system follows a modular architecture, adhering to RESTful API design principles. It consists of four main components:
 
 1. Flask Application: The primary backend component responsible for handling HTTP requests.
@@ -47,8 +47,8 @@ For the backend, the system follows a modular architecture, adhering to RESTful 
 4. Testing: Employs the pytest framework for unit testing, with pytest-cov providing coverage analysis.
 5. A high-level diagram illustrates the interaction of these components.
 
-# Release Strategy & Environments Design
-## Release Strategy
+## c. Release Strategy & Environments Design
+### 1. Release Strategy
 
 The application follows a Continuous Integration / Continuous Deployment (CI/CD) model using GitHub Actions. This model streamlines the deployment of the latest resources to the Azure cloud. The release strategy encompasses three main phases:
 
@@ -56,13 +56,13 @@ The application follows a Continuous Integration / Continuous Deployment (CI/CD)
 - Code Review: Pull request reviews ensure that code changes are verified and pass through automated tests.
 - Deployment: Workflows are designed to merge changes from different branches into the main branch and deploy them to the Azure Cloud.
 
-## Environments
+### 2. Environments
 
 - Local Environment: Used for local development and testing.
 - Development Environment: Designed for deploying code to the cloud on a limited scale.
 - User Acceptance Environment: Enables testing of the application in a production-like setting without reaching actual users. It utilizes more powerful Azure resources than the Development Environment.
 
-# Functional Requirements
+# 4. Functional Requirements
 ## Current Features
 The system currently supports the following features:
 
@@ -94,7 +94,7 @@ Account Fields:
 - Account Information: Displays relevant account information as requested.
 - Error Messages: Displays appropriate error messages when necessary.
 
-# Interface Requirements
+# 5. Interface Requirements
 ## Main Interfaces
 1. Web User Interface: The primary interface for user interaction with the application, developed using Vue.js and CSS. It allows users to access information about different accounts.
 2. RESTful API: Acts as the bridge between the backend and frontend, facilitating the exchange of information. This API handles requests and responses for various functionalities concerning user accounts, implemented using Flask and SQLAlchemy.
@@ -102,8 +102,8 @@ Account Fields:
 4. Azure Cloud Interface: Manages all the resources required for the application, hosted on Azure. It allows for resource management using the Azure CLI or the Azure portal.
 5. GitHub Interface: Hosts all application code in different repositories, properly named based on the components they manage. GitHub provides version control, code review capabilities, and automated deployment through GitHub Workflows.
 
-# Non-functional Requirements
-## System Maintenance and Support
+# 6. Non-functional Requirements
+## a. System Maintenance and Support
 ### Maintenance Requirements
 
 - Regular Updates: The system will undergo maintenance during the development of new requirements to ensure functionality and compatibility across all components.
@@ -113,8 +113,8 @@ Account Fields:
 
 - Documentation: Comprehensive documentation is provided and continuously maintained to offer clear instructions for external environment development and to address functionality issues.
 
-# Software Modeling
-## Use Case and Sequential Model
+# 7. Software Modeling
+## a. Use Case and Sequential Model
 ### Access to the Home Page:
 
 - Use Case: Access to the home page.
@@ -148,7 +148,7 @@ Account Fields:
 5. If the provided name is valid, the frontend updates the name and sends a request to the backend.
 6. The backend, via the API calls, updates the name.
 
-# Class Model
+# b. Class Model
 The class model encompasses the Account class, which is the only class within the application. The Account class has six attributes:
 
 1. Account_name
@@ -160,7 +160,7 @@ The class model encompasses the Account class, which is the only class within th
 
 It is noteworthy that the account_number is a 20-character integer composed of random numbers, ensuring each account has a unique identifier.
 
-# Database Modeling
+# c. Database Modeling
 The database modelling for this project is relatively straightforward. There is one primary table responsible for storing account information, with the following attributes:
 
 1. Account_name type string
@@ -170,11 +170,13 @@ The database modelling for this project is relatively straightforward. There is 
 5. Account_currency type char
 6. Account_status type string
 
-# Software Quality Assurance (SQA) Requirements
+![Database](images/ie-bank-app.png)
+
+# 8. Software Quality Assurance (SQA) Requirements
 ## Test Plan
 The testing plan aligns with the requirements mentioned for the development of the application. The goal of the tests is to ensure quality and reliability across the new features. Two main approaches are utilized for testing: Unit tests and Functional tests.
 
-## Unit tests:
+## a. Unit tests:
 **1. test_create_account:**
 
 -Description: This test checks the initialization of an Account model.
@@ -199,7 +201,7 @@ The testing plan aligns with the requirements mentioned for the development of t
 2. WHEN a new Account is created
 3. THEN check that the default status is 'Active'.
 
-## Functional tests
+## b. Functional tests
 
 **1.test_get_accounts:**
 
